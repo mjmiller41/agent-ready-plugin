@@ -14,10 +14,10 @@
       "description": "Comprehensive SEO analysis plugin for Claude Code. 25 sub-skills and 18 sub-agents, plus 8 optional MCP extensions. v2.2.4 adds a managed cross-platform runtime and safe sitemap discovery, and repairs GSC pagination, Bing endpoints, extension paths, Windows portability, SPA rendering, JSON-LD extraction, and DataForSEO permissions.",
       "author": {
         "name": "Agent Ready maintainers",
-        "url": "https://github.com/TODO-set-org/agent-ready-plugin"
+        "url": "https://github.com/mjmiller41/agent-ready-plugin"
       },
       "category": "marketing",
-      "homepage": "https://github.com/TODO-set-org/agent-ready-plugin",
+      "homepage": "https://github.com/mjmiller41/agent-ready-plugin",
       "keywords": [
         "seo",
         "technical-seo",

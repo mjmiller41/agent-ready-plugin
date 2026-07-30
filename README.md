@@ -92,14 +92,12 @@ Run a full audit and watch parallel agents fan out across the site:
 
 ## Installation
 
-> ℹ️ **Repository URL is a placeholder.** This fork hasn't been published to a public org yet — replace `TODO-set-org` below with the real location once it is (see `NOTICE.md`).
-
 ### Plugin Install (Claude Code 1.0.33+)
 
 The fastest path. One-time marketplace add, then plugin install:
 
 ```bash
-/plugin marketplace add TODO-set-org/agent-ready-plugin
+/plugin marketplace add mjmiller41/agent-ready-plugin
 /plugin install agent-ready@agent-ready-plugin
 /seo setup
 ```
@@ -111,7 +109,7 @@ with `/seo doctor`. No global Python packages or PATH shims are created.
 ### Manual Install (Unix / macOS / Linux)
 
 ```bash
-git clone --depth 1 https://github.com/TODO-set-org/agent-ready-plugin.git
+git clone --depth 1 https://github.com/mjmiller41/agent-ready-plugin.git
 bash agent-ready-plugin/install.sh
 ```
 
@@ -119,7 +117,7 @@ bash agent-ready-plugin/install.sh
 <summary>One-liner (curl, review then run)</summary>
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/TODO-set-org/agent-ready-plugin/main/install.sh > install.sh
+curl -fsSL https://raw.githubusercontent.com/mjmiller41/agent-ready-plugin/main/install.sh > install.sh
 cat install.sh        # review before running
 bash install.sh
 rm install.sh
@@ -130,7 +128,7 @@ rm install.sh
 ### Windows (PowerShell)
 
 ```powershell
-git clone --depth 1 https://github.com/TODO-set-org/agent-ready-plugin.git
+git clone --depth 1 https://github.com/mjmiller41/agent-ready-plugin.git
 powershell -ExecutionPolicy Bypass -File agent-ready-plugin\install.ps1
 ```
 
@@ -375,7 +373,7 @@ Two real boundaries worth being upfront about.
 ## Uninstall
 
 ```bash
-git clone --depth 1 https://github.com/TODO-set-org/agent-ready-plugin.git
+git clone --depth 1 https://github.com/mjmiller41/agent-ready-plugin.git
 bash agent-ready-plugin/uninstall.sh
 ```
 
@@ -383,7 +381,7 @@ bash agent-ready-plugin/uninstall.sh
 <summary>One-liner (curl)</summary>
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/TODO-set-org/agent-ready-plugin/main/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/mjmiller41/agent-ready-plugin/main/uninstall.sh | bash
 ```
 
 </details>

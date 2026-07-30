@@ -5,8 +5,8 @@ message: >-
 type: software
 authors:
   - name: Agent Ready maintainers
-repository-code: 'https://github.com/TODO-set-org/agent-ready-plugin'
-url: 'https://github.com/TODO-set-org/agent-ready-plugin'
+repository-code: 'https://github.com/mjmiller41/agent-ready-plugin'
+url: 'https://github.com/mjmiller41/agent-ready-plugin'
 license: MIT
 version: 2.2.4
 date-released: '2026-07-30'

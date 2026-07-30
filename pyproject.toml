@@ -11,8 +11,8 @@ authors = [
 keywords = ["seo", "agent-ready", "claude-code", "ai-tools", "schema-markup", "e-e-a-t", "geo", "a2a", "mcp", "agent-commerce"]
 
 [project.urls]
-Homepage = "https://github.com/TODO-set-org/agent-ready-plugin"
-Repository = "https://github.com/TODO-set-org/agent-ready-plugin"
+Homepage = "https://github.com/mjmiller41/agent-ready-plugin"
+Repository = "https://github.com/mjmiller41/agent-ready-plugin"
 
 [tool.ruff]
 target-version = "py310"
