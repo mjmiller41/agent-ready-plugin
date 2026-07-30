@@ -1,8 +1,8 @@
-# Claude SEO: Universal SEO Analysis Skill
+# Agent Ready: Universal SEO Analysis Skill
 
 ## Project Overview
 
-This repository contains **Claude SEO**, a Tier 4 Claude Code skill for comprehensive
+This repository contains **Agent Ready**, a Tier 4 Claude Code skill for comprehensive
 SEO analysis across all industries. It follows the Agent Skills open standard and the
 3-layer architecture (directive, orchestration, execution). 25 sub-skills (21 core +
 1 orchestrator + 1 framework integration + 2 extension mirrors), 18 sub-agents (15 core +
@@ -16,7 +16,7 @@ SEO, and international SEO with cultural adaptation profiles.
 ## Architecture
 
 ```
-claude-seo/
+agent-ready/
   CLAUDE.md                          # Project instructions (this file)
   CONTRIBUTORS.md                    # Community credits (Pro Hub Challenge)
   AGENTS.md                          # Multi-platform agent instructions (Cursor, Antigravity)
@@ -194,7 +194,7 @@ claude-seo/
 - Scripts must have docstrings, CLI interface, and JSON output
 - Follow kebab-case naming for all skill directories
 - Agents invoked via Agent tool, never via Bash
-- Bundled tools run through `claude-seo run`; plugin state uses `CLAUDE_PLUGIN_DATA`
+- Bundled tools run through `agent-ready run`; plugin state uses `CLAUDE_PLUGIN_DATA`
 - Manual Python dependencies install into `~/.claude/skills/seo/.venv/`
 - Test with `python3 -m pytest tests/` after changes (if applicable)
 
@@ -204,7 +204,7 @@ claude-seo/
 - **URL validation**: All scripts that connect to user-supplied URLs must use `scripts/url_safety.py` (`validate_url_strict()` plus the pinned safe request helpers). This blocks private IPs, loopback, metadata endpoints, redirect rebinding, and DNS rebinding.
 - **OAuth tokens**: Never store `client_secret` in the token file. Read it from the client_secret.json file at runtime.
 - **No hardcoded paths**: Use `os.path.dirname(os.path.abspath(__file__))` for relative paths, never a user-specific absolute path
-- **Config location**: `~/.config/claude-seo/google-api.json` and `~/.config/claude-seo/backlinks-api.json` (user-space, not in repo)
+- **Config location**: `~/.config/agent-ready/google-api.json` and `~/.config/agent-ready/backlinks-api.json` (user-space, not in repo)
 
 ## Report Generation Rules
 
@@ -243,8 +243,8 @@ the other (different orgs, no parent/child relationship in the GitHub UI).
 
 | Remote | URL | Visibility | Role |
 |---|---|---|---|
-| `origin` | `https://github.com/AgriciDaniel/claude-seo` | **Public** | Published distribution. Users discover, clone, and install from here. `main` only reflects released history. |
-| `aimh` | `https://github.com/AI-Marketing-Hub/claude-seo` | **Private** | Working repo inside the AI Marketing Hub org. Daily development. v2 branch + post-release work lives here before promotion to public. |
+| `origin` | `https://github.com/AgriciDaniel/agent-ready` | **Public** | Published distribution. Users discover, clone, and install from here. `main` only reflects released history. |
+| `aimh` | `https://github.com/AI-Marketing-Hub/agent-ready` | **Private** | Working repo inside the AI Marketing Hub org. Daily development. v2 branch + post-release work lives here before promotion to public. |
 
 ### Workflow
 
@@ -262,7 +262,7 @@ Promoting to public on release:
    - The "tag before merge" sequence (see `feedback_push_caution` memory)
      applies on `origin` to avoid the `curl|bash` outage window where
      users pull a tag that doesn't yet point at code on `main`.
-4. `gh release create vX.Y.Z --repo AgriciDaniel/claude-seo` (public-only).
+4. `gh release create vX.Y.Z --repo AgriciDaniel/agent-ready` (public-only).
 5. `/release-blog` to publish the release post.
 
 ### Safety rules
@@ -298,4 +298,4 @@ After cutting a new release (git tag + `gh release create`), run:
 /release-blog
 ```
 
-This generates a blog post on https://claude-seo.md/blog/, handles cover image generation, SEO metadata, FAQ schema, internal linking, sitemap/llms.txt updates, Vercel deployment, and Google indexing.
+This generates a blog post on https://agent-ready.md/blog/, handles cover image generation, SEO metadata, FAQ schema, internal linking, sitemap/llms.txt updates, Vercel deployment, and Google indexing.

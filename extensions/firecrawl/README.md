@@ -1,10 +1,10 @@
-# Firecrawl Extension for Claude SEO
+# Firecrawl Extension for Agent Ready
 
 Full-site crawling, scraping, and site mapping powered by [Firecrawl](https://www.firecrawl.dev/). Enables comprehensive site-wide SEO analysis with JavaScript rendering support.
 
 ## Prerequisites
 
-- [Claude SEO](https://github.com/AgriciDaniel/claude-seo) installed
+- [Agent Ready](https://github.com/AgriciDaniel/agent-ready) installed
 - Node.js 20+
 - Firecrawl API key ([sign up](https://www.firecrawl.dev/signup) -- free tier: 500 credits/month)
 
@@ -33,9 +33,9 @@ The installer will prompt for your Firecrawl API key and configure the MCP serve
 | `/seo firecrawl scrape <url>` | Single-page deep scrape with JS rendering | 1 |
 | `/seo firecrawl search <query> <url>` | Search within a site | 1 per result |
 
-## Integration with Claude SEO
+## Integration with Agent Ready
 
-When installed, other Claude SEO skills automatically leverage Firecrawl:
+When installed, other Agent Ready skills automatically leverage Firecrawl:
 
 - **`/seo audit`**: Uses `map` to discover all pages, then `crawl` for deep analysis
 - **`/seo technical`**: Broken link detection across entire site
@@ -79,4 +79,4 @@ When installed, other Claude SEO skills automatically leverage Firecrawl:
 
 - [Firecrawl Documentation](https://docs.firecrawl.dev/)
 - [Firecrawl MCP Server](https://www.npmjs.com/package/firecrawl-mcp)
-- [Claude SEO](https://github.com/AgriciDaniel/claude-seo)
+- [Agent Ready](https://github.com/AgriciDaniel/agent-ready)

@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Claude SEO Installer
+# Agent Ready Installer
 # Wraps everything in main() to prevent partial execution on network failure
 
 main() {
     SKILL_DIR="${HOME}/.claude/skills/seo"
     AGENT_DIR="${HOME}/.claude/agents"
-    REPO_URL="https://github.com/AgriciDaniel/claude-seo"
+    REPO_URL="https://github.com/AgriciDaniel/agent-ready"
     # Pin to a specific release tag to prevent silent updates from main.
     # This default MUST be bumped on every release. CI guard
     # (tests/test_manifest_consistency.py) enforces this matches plugin.json.
-    # Override: CLAUDE_SEO_TAG=main bash install.sh
-    REPO_TAG="${CLAUDE_SEO_TAG:-v2.2.4}"
+    # Override: AGENT_READY_TAG=main bash install.sh
+    REPO_TAG="${AGENT_READY_TAG:-v2.2.4}"
 
     echo "════════════════════════════════════════"
-    echo "║   Claude SEO - Installer             ║"
+    echo "║   Agent Ready - Installer             ║"
     echo "║   Claude Code SEO Skill              ║"
     echo "════════════════════════════════════════"
     echo ""
@@ -33,16 +33,16 @@ main() {
     cleanup() { rm -rf -- "${TEMP_DIR}"; }
     trap cleanup EXIT
 
-    echo "↓ Downloading Claude SEO (${REPO_TAG})..."
-    git clone --depth 1 --branch "${REPO_TAG}" "${REPO_URL}" "${TEMP_DIR}/claude-seo" 2>/dev/null
+    echo "↓ Downloading Agent Ready (${REPO_TAG})..."
+    git clone --depth 1 --branch "${REPO_TAG}" "${REPO_URL}" "${TEMP_DIR}/agent-ready" 2>/dev/null
 
     # Copy skill files
     echo "→ Installing skill files..."
-    cp -r "${TEMP_DIR}/claude-seo/skills/seo/"* "${SKILL_DIR}/"
+    cp -r "${TEMP_DIR}/agent-ready/skills/seo/"* "${SKILL_DIR}/"
 
     # Copy sub-skills
-    if [ -d "${TEMP_DIR}/claude-seo/skills" ]; then
-        for skill_dir in "${TEMP_DIR}/claude-seo/skills"/*/; do
+    if [ -d "${TEMP_DIR}/agent-ready/skills" ]; then
+        for skill_dir in "${TEMP_DIR}/agent-ready/skills"/*/; do
             skill_name=$(basename "${skill_dir}")
             target="${HOME}/.claude/skills/${skill_name}"
             mkdir -p "${target}"
@@ -51,39 +51,39 @@ main() {
     fi
 
     # Copy schema templates
-    if [ -d "${TEMP_DIR}/claude-seo/schema" ]; then
+    if [ -d "${TEMP_DIR}/agent-ready/schema" ]; then
         mkdir -p "${SKILL_DIR}/schema"
-        cp -r "${TEMP_DIR}/claude-seo/schema/"* "${SKILL_DIR}/schema/"
+        cp -r "${TEMP_DIR}/agent-ready/schema/"* "${SKILL_DIR}/schema/"
     fi
 
     # Copy reference docs
-    if [ -d "${TEMP_DIR}/claude-seo/pdf" ]; then
+    if [ -d "${TEMP_DIR}/agent-ready/pdf" ]; then
         mkdir -p "${SKILL_DIR}/pdf"
-        cp -r "${TEMP_DIR}/claude-seo/pdf/"* "${SKILL_DIR}/pdf/"
+        cp -r "${TEMP_DIR}/agent-ready/pdf/"* "${SKILL_DIR}/pdf/"
     fi
 
     # Copy agents
     echo "→ Installing subagents..."
-    cp -r "${TEMP_DIR}/claude-seo/agents/"*.md "${AGENT_DIR}/" 2>/dev/null || true
+    cp -r "${TEMP_DIR}/agent-ready/agents/"*.md "${AGENT_DIR}/" 2>/dev/null || true
 
     # Copy shared scripts
-    if [ -d "${TEMP_DIR}/claude-seo/scripts" ]; then
+    if [ -d "${TEMP_DIR}/agent-ready/scripts" ]; then
         mkdir -p "${SKILL_DIR}/scripts"
-        cp -r "${TEMP_DIR}/claude-seo/scripts/"* "${SKILL_DIR}/scripts/"
+        cp -r "${TEMP_DIR}/agent-ready/scripts/"* "${SKILL_DIR}/scripts/"
     fi
 
     # Copy the stable runtime launcher. Manual installs use its explicit path;
     # plugin installs expose the repository bin/ directory automatically.
-    if [ -f "${TEMP_DIR}/claude-seo/bin/claude-seo" ]; then
+    if [ -f "${TEMP_DIR}/agent-ready/bin/agent-ready" ]; then
         mkdir -p "${SKILL_DIR}/bin"
-        cp "${TEMP_DIR}/claude-seo/bin/claude-seo" "${SKILL_DIR}/bin/claude-seo"
-        chmod +x "${SKILL_DIR}/bin/claude-seo"
+        cp "${TEMP_DIR}/agent-ready/bin/agent-ready" "${SKILL_DIR}/bin/agent-ready"
+        chmod +x "${SKILL_DIR}/bin/agent-ready"
     fi
 
     # Copy hooks
-    if [ -d "${TEMP_DIR}/claude-seo/hooks" ]; then
+    if [ -d "${TEMP_DIR}/agent-ready/hooks" ]; then
         mkdir -p "${SKILL_DIR}/hooks"
-        cp -r "${TEMP_DIR}/claude-seo/hooks/"* "${SKILL_DIR}/hooks/"
+        cp -r "${TEMP_DIR}/agent-ready/hooks/"* "${SKILL_DIR}/hooks/"
         chmod +x "${SKILL_DIR}/hooks/"*.sh 2>/dev/null || true
         chmod +x "${SKILL_DIR}/hooks/"*.py 2>/dev/null || true
         # Manual installs copy hook files only; enforcement loads through the plugin manifest.
@@ -91,9 +91,9 @@ main() {
     fi
 
     # Copy extensions (optional add-ons: dataforseo, banana)
-    if [ -d "${TEMP_DIR}/claude-seo/extensions" ]; then
+    if [ -d "${TEMP_DIR}/agent-ready/extensions" ]; then
         echo "=> Installing extensions..."
-        for ext_dir in "${TEMP_DIR}/claude-seo/extensions"/*/; do
+        for ext_dir in "${TEMP_DIR}/agent-ready/extensions"/*/; do
             [ -d "${ext_dir}" ] || continue
             ext_name=$(basename "${ext_dir}")
             # Extension skills
@@ -124,21 +124,21 @@ main() {
     fi
 
     # Copy requirements.txt to skill dir so users can retry later
-    cp "${TEMP_DIR}/claude-seo/requirements.txt" "${SKILL_DIR}/requirements.txt" 2>/dev/null || true
-    cp "${TEMP_DIR}/claude-seo/.claude-plugin/plugin.json" "${SKILL_DIR}/runtime-plugin.json" 2>/dev/null || true
+    cp "${TEMP_DIR}/agent-ready/requirements.txt" "${SKILL_DIR}/requirements.txt" 2>/dev/null || true
+    cp "${TEMP_DIR}/agent-ready/.claude-plugin/plugin.json" "${SKILL_DIR}/runtime-plugin.json" 2>/dev/null || true
 
     # Manual installs cannot rely on plugin bin/ PATH injection. Rewrite only
     # exact files copied from this checkout during this install.
     rewrite_doc() {
         local doc="$1" temp_doc
-        temp_doc="${doc}.claude-seo-tmp"
-        sed -e 's#claude-seo run#"$HOME/.claude/skills/seo/bin/claude-seo" run#g' \
-            -e 's#claude-seo setup#"$HOME/.claude/skills/seo/bin/claude-seo" setup#g' \
-            -e 's#claude-seo doctor#"$HOME/.claude/skills/seo/bin/claude-seo" doctor#g' \
+        temp_doc="${doc}.agent-ready-tmp"
+        sed -e 's#agent-ready run#"$HOME/.claude/skills/seo/bin/agent-ready" run#g' \
+            -e 's#agent-ready setup#"$HOME/.claude/skills/seo/bin/agent-ready" setup#g' \
+            -e 's#agent-ready doctor#"$HOME/.claude/skills/seo/bin/agent-ready" doctor#g' \
             "${doc}" > "${temp_doc}"
         mv "${temp_doc}" "${doc}"
     }
-    for source_root in "${TEMP_DIR}/claude-seo/skills"/*; do
+    for source_root in "${TEMP_DIR}/agent-ready/skills"/*; do
         [ -d "${source_root}" ] || continue
         skill_name=$(basename "${source_root}")
         while IFS= read -r -d '' source_doc; do
@@ -147,7 +147,7 @@ main() {
             [ -f "${doc}" ] && rewrite_doc "${doc}"
         done < <(find "${source_root}" -type f -name '*.md' -print0)
     done
-    for source_root in "${TEMP_DIR}/claude-seo/extensions"/*/skills/*; do
+    for source_root in "${TEMP_DIR}/agent-ready/extensions"/*/skills/*; do
         [ -d "${source_root}" ] || continue
         skill_name=$(basename "${source_root}")
         while IFS= read -r -d '' source_doc; do
@@ -156,7 +156,7 @@ main() {
             [ -f "${doc}" ] && rewrite_doc "${doc}"
         done < <(find "${source_root}" -type f -name '*.md' -print0)
     done
-    for source_root in "${TEMP_DIR}/claude-seo/extensions"/*/references; do
+    for source_root in "${TEMP_DIR}/agent-ready/extensions"/*/references; do
         [ -d "${source_root}" ] || continue
         ext_name=$(basename "$(dirname "${source_root}")")
         while IFS= read -r -d '' source_doc; do
@@ -165,7 +165,7 @@ main() {
             [ -f "${doc}" ] && rewrite_doc "${doc}"
         done < <(find "${source_root}" -type f -name '*.md' -print0)
     done
-    for source_doc in "${TEMP_DIR}/claude-seo/agents"/*.md "${TEMP_DIR}/claude-seo/extensions"/*/agents/*.md; do
+    for source_doc in "${TEMP_DIR}/agent-ready/agents"/*.md "${TEMP_DIR}/agent-ready/extensions"/*/agents/*.md; do
         [ -f "${source_doc}" ] || continue
         doc="${AGENT_DIR}/$(basename "${source_doc}")"
         [ -f "${doc}" ] && rewrite_doc "${doc}"
@@ -173,7 +173,7 @@ main() {
 
     echo "→ Creating isolated Python runtime..."
     set +e
-    "${SKILL_DIR}/bin/claude-seo" setup
+    "${SKILL_DIR}/bin/agent-ready" setup
     runtime_status=$?
     set -e
     if [ "${runtime_status}" -ne 0 ] && [ "${runtime_status}" -ne 10 ]; then
@@ -184,7 +184,7 @@ main() {
     fi
 
     echo ""
-    echo "✓ Claude SEO installed successfully!"
+    echo "✓ Agent Ready installed successfully!"
     echo ""
     echo "Usage:"
     echo "  1. Start Claude Code:  claude"

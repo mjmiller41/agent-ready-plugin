@@ -12,7 +12,7 @@ Why a script and not just docs
 ``skills/seo-images/SKILL.md`` documents the exiftool one-liner, but
 audits should not depend on operators remembering to run it by hand.
 This wrapper exposes audit + inject as commands that integrate with
-the rest of claude-seo's CLI pattern and can be invoked from the
+the rest of agent-ready's CLI pattern and can be invoked from the
 seo-images skill or an agent loop.
 
 IPTC vocabulary

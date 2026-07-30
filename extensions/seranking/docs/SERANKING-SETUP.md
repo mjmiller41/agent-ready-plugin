@@ -22,7 +22,7 @@ endpoint costs ~5 units per query (1 per platform).
 ## Verify
 
 ```
-/seo seranking ai-visibility "Claude SEO"
+/seo seranking ai-visibility "Agent Ready"
 ```
 
 Expected output: percentages per platform (ChatGPT, Gemini, Perplexity,

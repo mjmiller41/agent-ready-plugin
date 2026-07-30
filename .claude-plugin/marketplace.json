@@ -1,23 +1,23 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "agricidaniel-claude-seo",
+  "name": "agent-ready-plugin",
   "owner": {
-    "name": "AgriciDaniel"
+    "name": "Agent Ready maintainers"
   },
   "metadata": {
-    "description": "Comprehensive SEO analysis plugin for Claude Code. 25 sub-skills and 18 sub-agents, plus 8 optional MCP extensions (DataForSEO, Firecrawl, Banana, Ahrefs, SE Ranking, Profound, Bing Webmaster, Unlighthouse). v2.2.4 adds a managed cross-platform runtime and safe sitemap discovery, and repairs GSC pagination, Bing endpoints, extension paths, Windows portability, SPA rendering, and JSON-LD extraction."
+    "description": "SEO + agent-readiness analysis plugin for Claude Code (fork of AgriciDaniel/claude-seo). 25 sub-skills and 18 sub-agents cover technical SEO, content quality, schema, and AI/GEO citability, plus 8 optional MCP extensions. Extending with agent-transaction-readiness checks: protocol/endpoint discoverability (A2A/MCP), booking/transaction completion, correspondence readiness for personal agents, and answer-sufficiency/zero-click economics."
   },
   "plugins": [
     {
-      "name": "claude-seo",
+      "name": "agent-ready",
       "source": "./",
       "description": "Comprehensive SEO analysis plugin for Claude Code. 25 sub-skills and 18 sub-agents, plus 8 optional MCP extensions. v2.2.4 adds a managed cross-platform runtime and safe sitemap discovery, and repairs GSC pagination, Bing endpoints, extension paths, Windows portability, SPA rendering, JSON-LD extraction, and DataForSEO permissions.",
       "author": {
-        "name": "AgriciDaniel",
-        "url": "https://github.com/AgriciDaniel"
+        "name": "Agent Ready maintainers",
+        "url": "https://github.com/TODO-set-org/agent-ready-plugin"
       },
       "category": "marketing",
-      "homepage": "https://claude-seo.md",
+      "homepage": "https://github.com/TODO-set-org/agent-ready-plugin",
       "keywords": [
         "seo",
         "technical-seo",

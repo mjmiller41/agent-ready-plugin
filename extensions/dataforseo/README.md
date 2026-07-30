@@ -1,10 +1,10 @@
-# DataForSEO Extension for Claude SEO
+# DataForSEO Extension for Agent Ready
 
 Live SEO data via the [DataForSEO MCP server](https://github.com/dataforseo/mcp-server-typescript). Adds 23 data commands across 9 API modules: SERP analysis, keyword research, backlinks, on-page analysis, competitor analysis, content analysis, business listings, AI visibility checking, and LLM mention tracking.
 
 ## Prerequisites
 
-- [Claude SEO](https://github.com/AgriciDaniel/claude-seo) installed
+- [Agent Ready](https://github.com/AgriciDaniel/agent-ready) installed
 - Node.js 20+
 - [DataForSEO account](https://app.dataforseo.com/register) with API credentials
 
@@ -13,16 +13,16 @@ Live SEO data via the [DataForSEO MCP server](https://github.com/dataforseo/mcp-
 ### Unix/macOS/Linux
 
 ```bash
-git clone https://github.com/AgriciDaniel/claude-seo.git
-cd claude-seo
+git clone https://github.com/AgriciDaniel/agent-ready.git
+cd agent-ready
 ./extensions/dataforseo/install.sh
 ```
 
 ### Windows
 
 ```powershell
-git clone https://github.com/AgriciDaniel/claude-seo.git
-cd claude-seo
+git clone https://github.com/AgriciDaniel/agent-ready.git
+cd agent-ready
 .\extensions\dataforseo\install.ps1
 ```
 
@@ -119,9 +119,9 @@ New accounts include a free trial balance. See [DataForSEO pricing](https://data
 
 The extension includes a custom `field-config.json` that reduces API response sizes by ~75%, keeping only SEO-relevant fields. This saves tokens and speeds up analysis.
 
-## Integration with Claude SEO
+## Integration with Agent Ready
 
-When installed, other Claude SEO skills automatically detect DataForSEO availability and use live data:
+When installed, other Agent Ready skills automatically detect DataForSEO availability and use live data:
 
 - **`/seo audit`**:Uses real SERP, backlink, and on-page data
 - **`/seo technical`**:Uses on-page analysis for real technical data
@@ -167,4 +167,4 @@ This removes the skill, agent, field config, and MCP server entry from settings.
 
 - [DataForSEO API Docs](https://docs.dataforseo.com/)
 - [DataForSEO MCP Server](https://github.com/dataforseo/mcp-server-typescript)
-- [Claude SEO](https://github.com/AgriciDaniel/claude-seo)
+- [Agent Ready](https://github.com/AgriciDaniel/agent-ready)

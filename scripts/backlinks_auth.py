@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Backlink API credential management for Claude SEO.
+Backlink API credential management for Agent Ready.
 
 Loads and validates credentials for Moz Link Explorer API,
 Bing Webmaster Tools API, and Common Crawl web graphs.
@@ -37,8 +37,8 @@ except ImportError as _import_exc:
         "Install with: pip install -r requirements.txt"
     ) from _import_exc
 
-CONFIG_PATH = os.path.expanduser("~/.config/claude-seo/backlinks-api.json")
-CACHE_DIR = os.path.expanduser("~/.cache/claude-seo/commoncrawl")
+CONFIG_PATH = os.path.expanduser("~/.config/agent-ready/backlinks-api.json")
+CACHE_DIR = os.path.expanduser("~/.cache/agent-ready/commoncrawl")
 
 # Which services need which auth type
 SERVICE_AUTH = {
@@ -61,7 +61,7 @@ def load_config() -> dict:
     """
     Load configuration from config file with environment variable fallbacks.
 
-    Reads ~/.config/claude-seo/backlinks-api.json first. Any missing fields
+    Reads ~/.config/agent-ready/backlinks-api.json first. Any missing fields
     are filled from environment variables.
 
     Returns:
@@ -293,7 +293,7 @@ def print_setup_instructions():
 Backlink API Setup Instructions
 ================================
 
-Free backlink data sources for Claude SEO. No payment required for any of these.
+Free backlink data sources for Agent Ready. No payment required for any of these.
 
 TIER 0: ALWAYS AVAILABLE (no setup needed)
 ------------------------------------------
@@ -309,7 +309,7 @@ TIER 1: MOZ API (free signup, 2,500 rows/month)
      (Free tier continues after trial with 2,500 rows/month)
   3. A valid credit card is required at signup but will NOT be charged
   4. After signup, go to https://moz.com/products/api/keys
-  5. Copy your API credentials. Claude SEO accepts either:
+  5. Copy your API credentials. Agent Ready accepts either:
      - a token-style key (looks like: mozscape-xxxxxxxx)
      - free-tier accessId:secret credentials, raw or base64 encoded
 
@@ -369,7 +369,7 @@ VERIFY CONFIGURATION:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Backlink API credential management for Claude SEO"
+        description="Backlink API credential management for Agent Ready"
     )
     parser.add_argument(
         "--check",

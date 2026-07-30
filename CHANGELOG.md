@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - Agent Ready fork
+
+Forked from [Claude SEO](https://github.com/AgriciDaniel/claude-seo) v2.2.4
+(entries below this point are inherited history). Rebranded plugin/package
+identity (`claude-seo` → `agent-ready`), added `NOTICE.md`,
+`docs/HARNESS-PORTABILITY.md`, and `adapters/pi/` for cross-harness use.
+See `NOTICE.md` for what's inherited vs. new. Planned: four new
+agent-readiness capability areas (protocol/endpoint discoverability,
+transaction-completion audits, correspondence readiness, answer-sufficiency
+scoring) — not yet implemented.
+
 ## [2.2.4] - 2026-07-20
 
 Community maintenance release following a full review of every open issue and pull request.

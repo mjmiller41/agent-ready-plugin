@@ -1,22 +1,37 @@
 cff-version: 1.2.0
-title: Claude SEO
+title: Agent Ready
 message: >-
   If you use this software, please cite it using the metadata from this file.
 type: software
 authors:
-  - alias: AgriciDaniel
-    given-names: Daniel
-    family-names: Agrici
-    website: 'https://agricidaniel.com'
-repository-code: 'https://github.com/AgriciDaniel/claude-seo'
-url: 'https://github.com/AgriciDaniel/claude-seo'
+  - name: Agent Ready maintainers
+repository-code: 'https://github.com/TODO-set-org/agent-ready-plugin'
+url: 'https://github.com/TODO-set-org/agent-ready-plugin'
 license: MIT
 version: 2.2.4
-date-released: '2026-07-20'
+date-released: '2026-07-30'
 keywords:
   - seo
-  - claude-code
+  - agent-ready
   - ai-tools
   - schema-markup
   - e-e-a-t
   - geo
+  - a2a
+  - mcp
+  - agent-commerce
+preferred-citation:
+  type: software
+  title: Claude SEO
+  authors:
+    - alias: AgriciDaniel
+      given-names: Daniel
+      family-names: Agrici
+      website: 'https://agricidaniel.com'
+  repository-code: 'https://github.com/AgriciDaniel/claude-seo'
+  url: 'https://github.com/AgriciDaniel/claude-seo'
+  license: MIT
+  notes: >-
+    Agent Ready is a fork of Claude SEO. The SEO/GEO analysis engine (25
+    sub-skills, 18 sub-agents, MCP extensions) originates from that project;
+    please cite it for that portion of the work.

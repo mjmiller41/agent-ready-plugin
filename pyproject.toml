@@ -1,18 +1,18 @@
 [project]
-name = "claude-seo"
+name = "agent-ready"
 version = "2.2.4"
-description = "Comprehensive SEO analysis skill for Claude Code"
+description = "SEO + agent-readiness analysis skill for any harness that supports Agent Skills. Fork of AgriciDaniel/claude-seo, extended with agent-transaction-readiness checks."
 requires-python = ">=3.10"
 license = "MIT"
 readme = "README.md"
 authors = [
-  {name = "Daniel Agrici"}
+  {name = "Agent Ready maintainers"}
 ]
-keywords = ["seo", "claude-code", "ai-tools", "schema-markup", "e-e-a-t", "geo"]
+keywords = ["seo", "agent-ready", "claude-code", "ai-tools", "schema-markup", "e-e-a-t", "geo", "a2a", "mcp", "agent-commerce"]
 
 [project.urls]
-Homepage = "https://github.com/AgriciDaniel/claude-seo"
-Repository = "https://github.com/AgriciDaniel/claude-seo"
+Homepage = "https://github.com/TODO-set-org/agent-ready-plugin"
+Repository = "https://github.com/TODO-set-org/agent-ready-plugin"
 
 [tool.ruff]
 target-version = "py310"

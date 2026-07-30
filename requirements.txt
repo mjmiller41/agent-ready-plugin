@@ -1,4 +1,4 @@
-# Claude SEO - Python Dependencies
+# Agent Ready - Python Dependencies
 # Bounded version pinning with security-conscious minimums
 # Last updated: July 20, 2026 (v2.2.4)
 

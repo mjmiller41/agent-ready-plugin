@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 760" width="100%"
      preserveAspectRatio="xMidYMid meet" role="img"
-     aria-label="Claude SEO sub-skill constellation: an orchestrator core broadcasting to 8 skill clusters (25 sub-skills) with expanding sonar pulses.">
-  <title>Claude SEO sub-skill ecosystem</title>
+     aria-label="Agent Ready sub-skill constellation: an orchestrator core broadcasting to 8 skill clusters (25 sub-skills) with expanding sonar pulses.">
+  <title>Agent Ready sub-skill ecosystem</title>
   <defs>
     <filter id="glow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="3.4"/></filter>
     <filter id="aurora" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="80"/></filter>

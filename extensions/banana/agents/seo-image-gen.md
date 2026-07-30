@@ -22,7 +22,7 @@ For each audited page, evaluate:
 
 ## Output Format
 
-Match existing claude-seo patterns:
+Match existing agent-ready patterns:
 
 ### Image Audit Summary
 

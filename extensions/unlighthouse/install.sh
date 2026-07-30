@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Claude SEO — Unlighthouse extension installer.
+# Agent Ready — Unlighthouse extension installer.
 #
 # Wraps the existing scripts/unlighthouse_run.py into a discoverable
 # seo-unlighthouse skill. No API keys — Unlighthouse is fully local,
@@ -10,12 +10,12 @@ main() {
     SKILL_DIR="${HOME}/.claude/skills"
 
     echo "════════════════════════════════════════"
-    echo "║   Claude SEO — Unlighthouse           ║"
+    echo "║   Agent Ready — Unlighthouse           ║"
     echo "════════════════════════════════════════"
 
     command -v python3 >/dev/null 2>&1 || { echo "✗ Python 3 required."; exit 1; }
     command -v npx     >/dev/null 2>&1 || { echo "✗ Node 18+ / npx required."; exit 1; }
-    [ ! -d "${SKILL_DIR}/seo" ] && { echo "✗ claude-seo base not installed."; exit 1; }
+    [ ! -d "${SKILL_DIR}/seo" ] && { echo "✗ agent-ready base not installed."; exit 1; }
 
     SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" >/dev/null 2>&1 && pwd)"
 

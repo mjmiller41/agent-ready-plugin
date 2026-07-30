@@ -9,10 +9,10 @@ function stripWrappingQuotes(value) {
 
 function pythonCandidates() {
   const candidates = [];
-  if (process.env.CLAUDE_SEO_PYTHON) {
+  if (process.env.AGENT_READY_PYTHON) {
     candidates.push({
-      label: "CLAUDE_SEO_PYTHON",
-      exe: stripWrappingQuotes(process.env.CLAUDE_SEO_PYTHON),
+      label: "AGENT_READY_PYTHON",
+      exe: stripWrappingQuotes(process.env.AGENT_READY_PYTHON),
       args: [],
     });
   }
@@ -57,7 +57,7 @@ function main() {
   }
 
   console.error(
-    "Claude SEO hook could not find Python. Tried CLAUDE_SEO_PYTHON, py -3, python3, python.",
+    "Agent Ready hook could not find Python. Tried AGENT_READY_PYTHON, py -3, python3, python.",
   );
   process.exit(1);
 }
